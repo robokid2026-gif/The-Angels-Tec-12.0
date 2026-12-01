@@ -25,6 +25,8 @@ import { EverydayQuotesBar } from "./components/EverydayQuotesBar";
 import { GameArcade } from "./components/GameArcade";
 import { HeavenlyEntrance } from "./components/HeavenlyEntrance";
 import { MusicStudio } from "./components/MusicStudio";
+import { OfflineIndicator } from "./components/OfflineIndicator";
+import { PWAInstallButton } from "./components/PWAInstallButton";
 import { SlidesStudio } from "./components/SlidesStudio";
 import { ZenModeView } from "./components/ZenModeView";
 import { useLiveVoice } from "./hooks/useLiveVoice";
@@ -1286,6 +1288,8 @@ export default function App() {
               </button>
             )}
 
+            <PWAInstallButton />
+
             {/* Firebase Google Sign-In / Account chip */}
             {authUser ? (
               <div className="hidden sm:inline-flex items-center gap-1.5 h-9 pl-2 pr-1.5 rounded-xl bg-[#F4F8FC] border border-[#DCE6F2] text-xs font-medium text-[#0F1D2E] shrink-0">
@@ -1599,6 +1603,7 @@ export default function App() {
       {isIntroActive && (
         <HeavenlyEntrance onComplete={() => setIsIntroActive(false)} />
       )}
+      <OfflineIndicator />
     </div>
   );
 }
